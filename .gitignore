@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+
+# Environment & secrets
+.env
+.env.local
+*.pem
+*.key
+
+# Raw dataset (do not commit original dataset)
+train.csv
+data/*.csv
+!reports/results.csv
+
+# Temp / scratch outputs
+*.log
+tmp_*
+future_pred*.csv
+pred.csv

@@ -1,0 +1,464 @@
+{
+  "model_version": "1.0.0",
+  "random_seed": 42,
+  "splits": {
+    "random_split": {
+      "name": "random_80_20",
+      "description": "Stratified 80/20 random split (temporal and tenant overlap present).",
+      "train": {
+        "n_rows": 32000,
+        "n_tenants": 60,
+        "failure_rate": 0.20446875,
+        "start_ts": "2026-01-01 00:01:00",
+        "end_ts": "2026-06-30 23:54:00"
+      },
+      "calibration": null,
+      "evaluation": {
+        "n_rows": 8000,
+        "n_tenants": 60,
+        "failure_rate": 0.2045,
+        "start_ts": "2026-01-01 00:26:00",
+        "end_ts": "2026-06-30 23:26:00"
+      }
+    },
+    "time_split": {
+      "name": "time_chronological",
+      "description": "Train Jan-Apr 2026, Calibrate May 2026, Evaluate June 2026.",
+      "train": {
+        "n_rows": 26577,
+        "n_tenants": 60,
+        "failure_rate": 0.20555367422959703,
+        "start_ts": "2026-01-01 00:01:00",
+        "end_ts": "2026-04-30 23:56:00"
+      },
+      "calibration": {
+        "n_rows": 6680,
+        "n_tenants": 60,
+        "failure_rate": 0.20643712574850298,
+        "start_ts": "2026-05-01 00:06:00",
+        "end_ts": "2026-05-31 23:43:00"
+      },
+      "evaluation": {
+        "n_rows": 6743,
+        "n_tenants": 60,
+        "failure_rate": 0.19827969746403679,
+        "start_ts": "2026-06-01 00:00:00",
+        "end_ts": "2026-06-30 23:54:00"
+      }
+    },
+    "tenant_grouped_5fold": {
+      "name": "tenant_grouped_5fold",
+      "n_folds": 5,
+      "fold_eval_sizes": [
+        7935,
+        8001,
+        8042,
+        8077,
+        7945
+      ],
+      "fold_eval_tenants": [
+        12,
+        12,
+        12,
+        12,
+        12
+      ]
+    },
+    "future_like_split": {
+      "name": "future_like_time_and_tenant",
+      "description": "Train Jan-Apr on 48 tenants, Calibrate May on seen tenants, Evaluate June on 12 unseen tenants.",
+      "train": {
+        "n_rows": 21308,
+        "n_tenants": 48,
+        "failure_rate": 0.20471184531631312,
+        "start_ts": "2026-01-01 00:01:00",
+        "end_ts": "2026-04-30 23:56:00"
+      },
+      "calibration": {
+        "n_rows": 5392,
+        "n_tenants": 48,
+        "failure_rate": 0.20140949554896143,
+        "start_ts": "2026-05-01 00:06:00",
+        "end_ts": "2026-05-31 23:43:00"
+      },
+      "evaluation": {
+        "n_rows": 1330,
+        "n_tenants": 12,
+        "failure_rate": 0.19774436090225564,
+        "start_ts": "2026-06-01 00:17:00",
+        "end_ts": "2026-06-30 22:51:00"
+      },
+      "overlap_train_eval_tenants": 0,
+      "overlap_cal_eval_tenants": 0
+    }
+  },
+  "gbdt_tuning": {
+    "cv_strategy": "4-fold StratifiedGroupKFold on Jan-Apr train only",
+    "records": [
+      {
+        "algo": "xgboost",
+        "params": {
+          "max_depth": 3,
+          "min_child_weight": 40,
+          "n_estimators": 220,
+          "reg_lambda": 5.0
+        },
+        "cv_brier_mean": 0.15811053764855446,
+        "cv_roc_auc_mean": 0.6230165325212335
+      },
+      {
+        "algo": "xgboost",
+        "params": {
+          "max_depth": 4,
+          "min_child_weight": 40,
+          "n_estimators": 240,
+          "reg_lambda": 5.0
+        },
+        "cv_brier_mean": 0.15831350485575946,
+        "cv_roc_auc_mean": 0.6205823596056074
+      },
+      {
+        "algo": "xgboost",
+        "params": {
+          "max_depth": 4,
+          "min_child_weight": 80,
+          "n_estimators": 200,
+          "reg_lambda": 10.0
+        },
+        "cv_brier_mean": 0.15830786193686486,
+        "cv_roc_auc_mean": 0.6205184102407699
+      },
+      {
+        "algo": "lightgbm",
+        "params": {
+          "num_leaves": 10,
+          "max_depth": 4,
+          "min_child_samples": 60,
+          "n_estimators": 220,
+          "reg_lambda": 5.0
+        },
+        "cv_brier_mean": 0.15834243173013465,
+        "cv_roc_auc_mean": 0.6207681708669135
+      },
+      {
+        "algo": "lightgbm",
+        "params": {
+          "num_leaves": 15,
+          "max_depth": 5,
+          "min_child_samples": 60,
+          "n_estimators": 220,
+          "reg_lambda": 5.0
+        },
+        "cv_brier_mean": 0.15857122183793065,
+        "cv_roc_auc_mean": 0.6186457207762064
+      },
+      {
+        "algo": "lightgbm",
+        "params": {
+          "num_leaves": 15,
+          "max_depth": 4,
+          "min_child_samples": 100,
+          "n_estimators": 180,
+          "reg_lambda": 10.0
+        },
+        "cv_brier_mean": 0.15835308395950576,
+        "cv_roc_auc_mean": 0.6208585991769145
+      }
+    ],
+    "best_xgboost": {
+      "algo": "xgboost",
+      "params": {
+        "max_depth": 3,
+        "min_child_weight": 40,
+        "n_estimators": 220,
+        "reg_lambda": 5.0
+      },
+      "cv_brier_mean": 0.15811053764855446,
+      "cv_roc_auc_mean": 0.6230165325212335
+    },
+    "best_lightgbm": {
+      "algo": "lightgbm",
+      "params": {
+        "num_leaves": 10,
+        "max_depth": 4,
+        "min_child_samples": 60,
+        "n_estimators": 220,
+        "reg_lambda": 5.0
+      },
+      "cv_brier_mean": 0.15834243173013465,
+      "cv_roc_auc_mean": 0.6207681708669135
+    }
+  },
+  "model_selection": {
+    "criterion": "Lowest mean Brier over 5-fold StratifiedGroupKFold grouped by tenant on January-April 2026 only (tie-break: higher ROC-AUC). May and June labels are not used for selection.",
+    "candidates": [
+      {
+        "model": "logistic_regression",
+        "jan_apr_cv_brier": 0.15790929501831832,
+        "jan_apr_cv_roc_auc": 0.6260112136333341,
+        "jan_apr_cv_pr_auc": 0.2992105520901277,
+        "jan_apr_cv_expected_cost": 1.588954817778058,
+        "jan_apr_cv_expected_cost_double_fp": 2.9135097933258063
+      },
+      {
+        "model": "random_forest",
+        "jan_apr_cv_brier": 0.15864555264850347,
+        "jan_apr_cv_roc_auc": 0.6189411987563025,
+        "jan_apr_cv_pr_auc": 0.28882640890997746,
+        "jan_apr_cv_expected_cost": 1.588954817778058,
+        "jan_apr_cv_expected_cost_double_fp": 2.902011203966342
+      },
+      {
+        "model": "lightgbm",
+        "jan_apr_cv_brier": 0.1582818835002569,
+        "jan_apr_cv_roc_auc": 0.620911269850518,
+        "jan_apr_cv_pr_auc": 0.29420625187068483,
+        "jan_apr_cv_expected_cost": 1.588954817778058,
+        "jan_apr_cv_expected_cost_double_fp": 2.9375627497756587
+      },
+      {
+        "model": "xgboost",
+        "jan_apr_cv_brier": 0.15816399322105057,
+        "jan_apr_cv_roc_auc": 0.6224057769167037,
+        "jan_apr_cv_pr_auc": 0.29619640813261644,
+        "jan_apr_cv_expected_cost": 1.588954817778058,
+        "jan_apr_cv_expected_cost_double_fp": 2.9279048549099604
+      }
+    ],
+    "selected_model": "logistic_regression",
+    "june_reporting_only": [
+      {
+        "model": "logistic_regression",
+        "time_jun_brier": 0.15357131861963955,
+        "time_jun_roc_auc": 0.6304860579023667,
+        "time_jun_expected_cost": 1.5981017351327302,
+        "tenant_grouped_full_data_brier": 0.1574328879849157,
+        "tenant_grouped_full_data_roc_auc": 0.6246742692802218,
+        "future_like_unseen_jun_brier": 0.15419237960424223,
+        "future_like_unseen_jun_roc_auc": 0.6055177623912679
+      },
+      {
+        "model": "random_forest",
+        "time_jun_brier": 0.1544740655895785,
+        "time_jun_roc_auc": 0.6205738049442834,
+        "time_jun_expected_cost": 1.6034406050719265,
+        "tenant_grouped_full_data_brier": 0.15798577204543407,
+        "tenant_grouped_full_data_roc_auc": 0.6205923427788329,
+        "future_like_unseen_jun_brier": 0.15460313175119114,
+        "future_like_unseen_jun_roc_auc": 0.6092701544075461
+      },
+      {
+        "model": "lightgbm",
+        "time_jun_brier": 0.15375548033024983,
+        "time_jun_roc_auc": 0.6260775376039975,
+        "time_jun_expected_cost": 1.6034406050719265,
+        "tenant_grouped_full_data_brier": 0.15757231624692797,
+        "tenant_grouped_full_data_roc_auc": 0.6227021346645625,
+        "future_like_unseen_jun_brier": 0.1539311378146068,
+        "future_like_unseen_jun_roc_auc": 0.6080371746946951
+      },
+      {
+        "model": "xgboost",
+        "time_jun_brier": 0.15381086162059818,
+        "time_jun_roc_auc": 0.6252734917932401,
+        "time_jun_expected_cost": 1.6034406050719265,
+        "tenant_grouped_full_data_brier": 0.15756696019647892,
+        "tenant_grouped_full_data_roc_auc": 0.6234493815673275,
+        "future_like_unseen_jun_brier": 0.15383762335486675,
+        "future_like_unseen_jun_roc_auc": 0.6090171441196489
+      }
+    ]
+  },
+  "calibration": {
+    "may_3fold_cv_brier": {
+      "uncalibrated": 0.15930563348420063,
+      "platt_sigmoid": 0.15913399652173743,
+      "isotonic": 0.15955997298225807
+    },
+    "selected_calibrator": "platt_sigmoid",
+    "june_eval_metrics": {
+      "uncalibrated": {
+        "brier_score": 0.15357131861963955,
+        "ece_uniform_10": 0.0068952770588467166,
+        "ece_quantile_10": 0.012650398275227175,
+        "mean_predicted_prob": 0.20508273711738426,
+        "observed_failure_rate": 0.19827969746403679
+      },
+      "platt_sigmoid": {
+        "brier_score": 0.15350853768393954,
+        "ece_uniform_10": 0.008641839769802345,
+        "ece_quantile_10": 0.01380694829225958,
+        "mean_predicted_prob": 0.2059787328580145,
+        "observed_failure_rate": 0.19827969746403679
+      },
+      "isotonic": {
+        "brier_score": 0.15369966184917952,
+        "ece_uniform_10": 0.012258209313635585,
+        "ece_quantile_10": 0.014243291420442335,
+        "mean_predicted_prob": 0.20557703613893094,
+        "observed_failure_rate": 0.19827969746403679
+      }
+    }
+  },
+  "abstention_and_cost": {
+    "optimal_alert_threshold": 0.09090909090909091,
+    "time_jun_eval": {
+      "without_abstention": {
+        "n_total": 6743,
+        "n_alert": 6743,
+        "n_ok": 0,
+        "n_review": 0,
+        "review_rate": 0.0,
+        "review_failure_rate": 0.0,
+        "alert_rate": 1.0,
+        "tp": 1337,
+        "fp": 5406,
+        "tn": 0,
+        "fn": 0,
+        "total_cost": 10812.0,
+        "expected_cost_per_job": 1.6034406050719265
+      },
+      "with_abstention": {
+        "n_total": 6743,
+        "n_alert": 6697,
+        "n_ok": 0,
+        "n_review": 46,
+        "review_rate": 0.006821889366750705,
+        "review_failure_rate": 0.2826086956521739,
+        "alert_rate": 0.9931781106332493,
+        "tp": 1324,
+        "fp": 5373,
+        "tn": 0,
+        "fn": 0,
+        "total_cost": 10930.0,
+        "expected_cost_per_job": 1.6209402343170696
+      },
+      "description": "Production 60-tenant Jan-Apr model on all June jobs; every June tenant was present in Jan-Apr training, so no tenant is unseen for this model."
+    },
+    "future_like_unseen_tenants_eval": {
+      "without_abstention": {
+        "n_total": 1330,
+        "n_alert": 1330,
+        "n_ok": 0,
+        "n_review": 0,
+        "review_rate": 0.0,
+        "review_failure_rate": 0.0,
+        "alert_rate": 1.0,
+        "tp": 263,
+        "fp": 1067,
+        "tn": 0,
+        "fn": 0,
+        "total_cost": 2134.0,
+        "expected_cost_per_job": 1.6045112781954887
+      },
+      "with_abstention_always_review_unseen_tenant": {
+        "n_total": 1330,
+        "n_alert": 0,
+        "n_ok": 0,
+        "n_review": 1330,
+        "review_rate": 1.0,
+        "review_failure_rate": 0.19774436090225564,
+        "alert_rate": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "tn": 0,
+        "fn": 0,
+        "total_cost": 5320.0,
+        "expected_cost_per_job": 4.0
+      },
+      "with_abstention_uncertain_band": {
+        "n_total": 1330,
+        "n_alert": 416,
+        "n_ok": 0,
+        "n_review": 914,
+        "review_rate": 0.687218045112782,
+        "review_failure_rate": 0.16630196936542668,
+        "alert_rate": 0.31278195488721805,
+        "tp": 111,
+        "fp": 305,
+        "tn": 0,
+        "fn": 0,
+        "total_cost": 4266.0,
+        "expected_cost_per_job": 3.207518796992481
+      },
+      "description": "48-tenant model; June unseen-tenant-only cohort (12 tenants, n=1,330)."
+    },
+    "future_like_seen_tenants_june_eval": {
+      "without_abstention": {
+        "n_total": 5413,
+        "n_alert": 5413,
+        "n_ok": 0,
+        "n_review": 0,
+        "review_rate": 0.0,
+        "review_failure_rate": 0.0,
+        "alert_rate": 1.0,
+        "tp": 1074,
+        "fp": 4339,
+        "tn": 0,
+        "fn": 0,
+        "total_cost": 8678.0,
+        "expected_cost_per_job": 1.6031775355625346
+      },
+      "with_abstention": {
+        "n_total": 5413,
+        "n_alert": 5377,
+        "n_ok": 0,
+        "n_review": 36,
+        "review_rate": 0.006650655828560872,
+        "review_failure_rate": 0.2222222222222222,
+        "alert_rate": 0.9933493441714392,
+        "tp": 1066,
+        "fp": 4311,
+        "tn": 0,
+        "fn": 0,
+        "total_cost": 8766.0,
+        "expected_cost_per_job": 1.6194346942545723
+      },
+      "description": "48-tenant model; June seen-tenant-only cohort (n=5,413), the exact complement of the 1,330 unseen-tenant June rows."
+    },
+    "future_like_mixed_june_eval": {
+      "without_abstention": {
+        "n_total": 6743,
+        "n_alert": 6743,
+        "n_ok": 0,
+        "n_review": 0,
+        "review_rate": 0.0,
+        "review_failure_rate": 0.0,
+        "alert_rate": 1.0,
+        "tp": 1337,
+        "fp": 5406,
+        "tn": 0,
+        "fn": 0,
+        "total_cost": 10812.0,
+        "expected_cost_per_job": 1.6034406050719265
+      },
+      "with_abstention_always_review_unseen_tenant": {
+        "n_total": 6743,
+        "n_alert": 5377,
+        "n_ok": 0,
+        "n_review": 1366,
+        "review_rate": 0.20258045380394482,
+        "review_failure_rate": 0.19838945827232796,
+        "alert_rate": 0.7974195461960552,
+        "tp": 1066,
+        "fp": 4311,
+        "tn": 0,
+        "fn": 0,
+        "total_cost": 14086.0,
+        "expected_cost_per_job": 2.08898116565327
+      },
+      "description": "48-tenant model; full June cohort = 5,413 seen-tenant + 1,330 unseen-tenant rows (12/60 tenants unseen = 20% of tenants but 19.72% of June rows)."
+    },
+    "june_cohort_counts": {
+      "chronological_june_all_60_tenants": 6743,
+      "future_like_mixed_june": 6743,
+      "future_like_seen_tenant_june": 5413,
+      "future_like_unseen_tenant_june": 1330,
+      "unseen_fraction_of_june_rows": 0.19724158386474863,
+      "n_seen_tenants": 48,
+      "n_unseen_tenants": 12
+    },
+    "note": "time_jun_eval uses the production 60-tenant Jan-Apr model on all June jobs. The future_like_* June cohorts use the 48-tenant future-like model and partition the same June month: mixed (6,743) = seen-tenant-only (5,413) + unseen-tenant-only (1,330)."
+  },
+  "drift_batches_count": 10
+}

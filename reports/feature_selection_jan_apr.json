@@ -1,0 +1,27 @@
+{
+  "jan_apr_thresholds": {
+    "n_rows_jan_apr": 26577,
+    "hour_2_4_fail_rate": 0.2457627118644068,
+    "hour_other_fail_rate": 0.1998453143127229,
+    "conc_ge_16_fail_rate": 0.2696032489846923,
+    "conc_lt_16_fail_rate": 0.1852292441140025,
+    "queue_ge_100_fail_rate": 0.24661519525567863,
+    "queue_lt_100_fail_rate": 0.18475056689342403,
+    "size_ge_1000_fail_rate": 0.2724180581323438,
+    "size_lt_1000_fail_rate": 0.19629010838366961,
+    "lat_ge_500_fail_rate": 0.28815489749430523,
+    "lat_lt_500_fail_rate": 0.2027316237985914,
+    "sftp_fail_rate": 0.25322053451259374,
+    "non_sftp_fail_rate": 0.19395583832335328,
+    "archive_fail_rate": 0.2316654219566841,
+    "non_archive_fail_rate": 0.19676088924655466,
+    "quota_1_fail_rate": 0.34782608695652173,
+    "quota_0_fail_rate": 0.19295515052221995
+  },
+  "jan_apr_4fold_cv_ablation": {
+    "raw_features_brier": 0.1592253632113555,
+    "raw_features_roc_auc": 0.60866274651953,
+    "engineered_features_brier": 0.15796997519006725,
+    "engineered_features_roc_auc": 0.6251088247156614
+  }
+}

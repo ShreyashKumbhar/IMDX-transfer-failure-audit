@@ -1,0 +1,208 @@
+{
+  "audit": {
+    "n_rows": 40000,
+    "n_cols": 20,
+    "duplicate_job_ids": 0,
+    "exact_duplicate_rows": 0,
+    "target_positive_count": 8179,
+    "target_failure_rate": 0.204475,
+    "timestamp_min": "2026-01-01 00:01:00",
+    "timestamp_max": "2026-06-30 23:54:00",
+    "missing_values": {
+      "job_id": 0,
+      "tenant_id": 0,
+      "file_type": 0,
+      "size_mb": 0,
+      "protocol": 0,
+      "source": 0,
+      "region": 0,
+      "job_start_ts": 0,
+      "hour_of_day": 0,
+      "day_of_week": 0,
+      "concurrent_jobs": 0,
+      "queue_depth": 0,
+      "dest_latency_ms": 0,
+      "chunk_size_mb": 0,
+      "quota_warning": 0,
+      "actual_duration_s": 0,
+      "retry_count": 0,
+      "partial_bytes_transferred": 0,
+      "error_code": 31821,
+      "failed": 0
+    },
+    "numeric_summary": {
+      "size_mb": {
+        "min": 0.1,
+        "p01": 0.17,
+        "p50": 55.015,
+        "p95": 3404.503999999985,
+        "p99": 18344.841300000164,
+        "max": 50000.0,
+        "mean": 889.6507837500001,
+        "std": 3976.7127078955577
+      },
+      "hour_of_day": {
+        "min": 0.0,
+        "p01": 0.0,
+        "p50": 12.0,
+        "p95": 22.0,
+        "p99": 23.0,
+        "max": 23.0,
+        "mean": 11.5249,
+        "std": 6.918285666038511
+      },
+      "day_of_week": {
+        "min": 0.0,
+        "p01": 0.0,
+        "p50": 3.0,
+        "p95": 6.0,
+        "p99": 6.0,
+        "max": 6.0,
+        "mean": 3.014125,
+        "std": 2.009073516271827
+      },
+      "concurrent_jobs": {
+        "min": 0.0,
+        "p01": 0.0,
+        "p50": 10.0,
+        "p95": 19.0,
+        "p99": 20.0,
+        "max": 20.0,
+        "mean": 10.014025,
+        "std": 6.05995019569339
+      },
+      "queue_depth": {
+        "min": 0.0,
+        "p01": 1.0,
+        "p50": 75.0,
+        "p95": 143.0,
+        "p99": 149.0,
+        "max": 150.0,
+        "mean": 74.802975,
+        "std": 43.735032010677656
+      },
+      "dest_latency_ms": {
+        "min": 0.0,
+        "p01": 3.0,
+        "p50": 54.0,
+        "p95": 396.0,
+        "p99": 906.0200000000041,
+        "max": 7502.0,
+        "mean": 112.255675,
+        "std": 203.54100453915325
+      },
+      "chunk_size_mb": {
+        "min": 4.0,
+        "p01": 4.0,
+        "p50": 16.0,
+        "p95": 64.0,
+        "p99": 64.0,
+        "max": 64.0,
+        "mean": 24.82,
+        "std": 21.80862880621476
+      },
+      "quota_warning": {
+        "min": 0.0,
+        "p01": 0.0,
+        "p50": 0.0,
+        "p95": 1.0,
+        "p99": 1.0,
+        "max": 1.0,
+        "mean": 0.080375,
+        "std": 0.2718762720295435
+      }
+    },
+    "categorical_summary": {
+      "tenant_id": {
+        "nunique": 60,
+        "min_count": 602,
+        "max_count": 730,
+        "min_fail_rate": 0.1506849315068493,
+        "max_fail_rate": 0.281203007518797
+      },
+      "file_type": {
+        "nunique": 8,
+        "min_count": 4934,
+        "max_count": 5084,
+        "min_fail_rate": 0.19071747061207944,
+        "max_fail_rate": 0.23466349017272187
+      },
+      "protocol": {
+        "nunique": 5,
+        "min_count": 7915,
+        "max_count": 8211,
+        "min_fail_rate": 0.18703587161736943,
+        "max_fail_rate": 0.2516740366392925
+      },
+      "source": {
+        "nunique": 4,
+        "min_count": 9944,
+        "max_count": 10075,
+        "min_fail_rate": 0.1993378812199037,
+        "max_fail_rate": 0.20982630272952854
+      },
+      "region": {
+        "nunique": 5,
+        "min_count": 7902,
+        "max_count": 8077,
+        "min_fail_rate": 0.198717142497799,
+        "max_fail_rate": 0.21004962779156328
+      }
+    },
+    "leakage_diagnostics": {
+      "excluded_columns": [
+        "actual_duration_s",
+        "retry_count",
+        "partial_bytes_transferred",
+        "error_code"
+      ],
+      "justifications": {
+        "actual_duration_s": "Measures total elapsed transfer time after the job finishes or fails; unknown when the job starts.",
+        "retry_count": "Counts transfer retries executed during job execution (0 for all succeeded jobs, 1-5 for all failed jobs); unavailable at job start.",
+        "partial_bytes_transferred": "Records bytes transferred before failure or completion (~100% of size_mb on success vs <90% on failure); only observed post-execution.",
+        "error_code": "Populated only when a transfer terminates in failure (empty/NaN for all succeeded jobs); directly encodes the target outcome."
+      },
+      "empirical_signals": {
+        "error_code_missing_when_ok_rate": 1.0,
+        "error_code_present_when_failed_rate": 1.0,
+        "retry_count_zero_when_ok_rate": 1.0,
+        "retry_count_positive_when_failed_rate": 1.0,
+        "partial_bytes_ratio_ok_min": 0.9999935443584735,
+        "partial_bytes_ratio_ok_max": 1.0,
+        "partial_bytes_ratio_failed_max": 0.8999617093437863,
+        "actual_duration_s_failed_max": 300,
+        "actual_duration_s_ok_median": 2.0,
+        "actual_duration_s_failed_median": 151.0
+      },
+      "indirect_leakage_checks": {
+        "job_id_corr_with_timestamp": -0.003731036046884215,
+        "job_id_corr_with_target": -0.0024447758819591456,
+        "is_timestamp_sorted": false,
+        "hour_of_day_matches_ts": true,
+        "day_of_week_matches_ts": true
+      }
+    }
+  },
+  "leakage_experiment": {
+    "experiment_status": "INVALID_LEAKY_EXPERIMENT_ISOLATED_FROM_PRODUCTION",
+    "evaluation_split": "Time-based June 2026 (n=6743)",
+    "legitimate_known_at_start": {
+      "roc_auc": 0.6235215117361772,
+      "pr_auc": 0.28473925327971267,
+      "brier": 0.1541003480817019,
+      "expected_cost_opt_threshold": 1.6034406050719265
+    },
+    "leaky_subtle_duration_and_bytes": {
+      "roc_auc": 1.0,
+      "pr_auc": 0.9999999999999999,
+      "brier": 3.56313788981656e-13,
+      "expected_cost_opt_threshold": 0.0
+    },
+    "leaky_all_four_columns": {
+      "roc_auc": 1.0,
+      "pr_auc": 1.0,
+      "brier": 1.2970418935645577e-14,
+      "expected_cost_opt_threshold": 0.0
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "endpoint": "POST /predict/batch",
+  "batch_size": 1000,
+  "includes_top3_explanations": true,
+  "n_runs": 5,
+  "latencies_ms": [
+    75.24,
+    76.75,
+    71.72,
+    64.95,
+    185.13
+  ],
+  "mean_ms": 94.76,
+  "p50_ms": 75.24,
+  "p95_ms": 163.45,
+  "max_ms": 185.13,
+  "target_under_2000ms": true,
+  "environment": {
+    "python_version": "3.13.18",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+    "cpu_count": 12,
+    "transport": "FastAPI TestClient (in-process ASGI, includes JSON serialization/validation + top-3 explanations)"
+  }
+}

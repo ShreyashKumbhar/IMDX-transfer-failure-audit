@@ -1,0 +1,25 @@
+# Keep the Docker build context minimal and free of local/secret/raw data.
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.git/
+.env
+.env.local
+*.pem
+*.key
+
+# Raw dataset and assignment PDF are not needed to serve the API.
+train.csv
+Track3_AI_ML.pdf
+
+# Development-only material not copied into the image.
+tests/
+reports/
+README.md
+decisions.md
+requirements.md
+stand_ins.md
+AI_LOG.md
+data_dictionary.md

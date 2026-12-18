@@ -1,0 +1,10 @@
+services:
+  imdx-api:
+    build: .
+    image: imdx-failure-prediction:latest
+    container_name: imdx-failure-api
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env.example
+    restart: unless-stopped
